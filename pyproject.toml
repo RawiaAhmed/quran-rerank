@@ -1,0 +1,34 @@
+[project]
+name = "quran-rerank"
+version = "0.1.0"
+description = "Does a cross-encoder reranker fix Quran retrieval in Arabic and English? Accuracy vs. latency, measured"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "quran-dataset @ git+https://github.com/RawiaAhmed/quran-dataset",
+    "arabic-embed-bench @ git+https://github.com/RawiaAhmed/arabic-embed-bench",
+    "quran-hybrid-search @ git+https://github.com/RawiaAhmed/quran-hybrid-search",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+models = ["sentence-transformers>=3.0"]
+
+[project.scripts]
+quran-rerank = "quran_rerank.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quran_rerank"]
