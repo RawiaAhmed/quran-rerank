@@ -64,4 +64,4 @@ Rerankers: [`cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`](https://huggingface.co
 2. [arabic-embed-bench](https://github.com/RawiaAhmed/arabic-embed-bench): which embedding model, and why Uthmani diacritics break Arabic search
 3. [quran-hybrid-search](https://github.com/RawiaAhmed/quran-hybrid-search): does BM25 help? (alone: no)
 4. **quran-rerank**: a cross-encoder over the candidates (this repo)
-5. quran-rag-evals: answer faithfulness and citation correctness
+5. [quran-rag-evals](https://github.com/RawiaAhmed/quran-rag-evals): answer faithfulness and citation correctness
